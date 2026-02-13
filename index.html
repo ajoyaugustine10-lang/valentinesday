@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#4a0033;
+    font-family:'Poppins', sans-serif;
+}
+.stage{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+.hidden{display:none}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:3.2em;
+    color:#b30059;
+    margin-bottom:20px;
+}
+p{
+    font-size:1.25em;
+    line-height:1.7;
+    max-width:90%;
+    font-family:'Great Vibes', cursive;
+}
+
+/* Heart Container */
+.heart-container{
+    position:relative;
+    width:120px;
+    height:120px;
+    margin-bottom:20px;
+}
+.heart{
+    font-size:60px;
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.orbit{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    animation:spin 6s linear infinite;
+}
+.orbit span{
+    position:absolute;
+    top:-6px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:14px;
+    opacity:.7;
+}
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Button */
+.real-button{
+    margin-top:26px;
+    padding:14px 34px;
+    border:none;
+    border-radius:40px;
+    background:#ff4d88;
+    color:white;
+    font-size:1em;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,77,136,0.4);
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+.real-button:hover{
+    box-shadow:0 14px 34px rgba(255,77,136,0.6);
+}
+.real-button:active{
+    transform:scale(0.95);
+}
+
+/* Floating hearts */
+.heart-float{
+    position:absolute;
+    font-size:22px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(110vh);opacity:1}
+    to{transform:translateY(-10vh);opacity:0}
+}
+
+/* Photo */
+.photo{
+    width:220px;
+    height:220px;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    margin-top:20px;
+}
+
+/* Sparkle effect for Stage 2 emojis */
+.sparkle-container{
+    position:relative;
+    display:inline-block;
+}
+.sparkle-container span{
+    position:absolute;
+    font-size:8px;
+    color:#fffacd;
+    opacity:0;
+    animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+    0%,100%{opacity:0;transform:scale(0.5);}
+    50%{opacity:1;transform:scale(1);}
+}
+
+/* Final text lines */
+.final-line{
+    font-family:'Great Vibes', cursive;
+    font-size:2.2em;
+    color:#800040;
+    opacity:0;
+    margin:6px 0;
+    transition:opacity 1.2s ease, transform 1.2s ease;
+    transform:translateY(10px);
+}
+.final-line.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Final love */
+.final-love{
+    font-family:'Great Vibes', cursive;
+    font-size:3.6em;
+    color:#b30059;
+    opacity:0;
+    margin-top:25px;
+    transition:opacity 4s ease, transform 4s ease;
+    transform:scale(0.92);
+    text-shadow:0 0 20px rgba(255,77,136,0.35);
+}
+.final-love.show{
+    opacity:1;
+    transform:scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAGE 1 -->
+<div class="stage" id="stage1">
+    <div class="heart-container">
+        <div class="heart">❤️</div>
+        <div class="orbit">
+            <span>➤</span>
+        </div>
+    </div>
+
+    <h1>Hey Christeena</h1>
+    <p>I made a small world today… just for you.<br>Because you are my universe.</p>
+    <button class="real-button" onclick="nextStage()">Welcome to my universe</button>
+</div>
+
+<!-- STAGE 2 -->
+<div class="stage hidden" id="stage2">
+    <h1>Happy Valentine’s Day</h1>
+    <p class="sparkle-container">
+        You are my ☀️<span style="top:-8px; left:20%; animation-delay:0s;">✨</span>
+        <span style="top:-12px; left:50%; animation-delay:0.5s;">✨</span>
+        <span style="top:4px; left:80%; animation-delay:1s;">✨</span><br>
+        my 🌙<span style="top:-10px; left:30%; animation-delay:0.2s;">✨</span>
+        <span style="top:5px; left:70%; animation-delay:0.7s;">✨</span><br>
+        and my ⭐'s<span style="top:-5px; left:40%; animation-delay:0.3s;">✨</span>
+        <span style="top:10px; left:65%; animation-delay:0.8s;">✨</span>
+    </p>
+    <button class="real-button" onclick="photoStage()">Tap Slowly</button>
+</div>
+
+<!-- STAGE 3 -->
+<div class="stage hidden" id="stage3">
+    <h1>Always You</h1>
+    <img src="YOUR_PHOTO_URL_HERE.jpg" class="photo">
+    <p>The most beautiful story in my life begins with you.</p>
+    <button class="real-button" onclick="finalStage()">One Last Thing</button>
+</div>
+
+<!-- STAGE 4 -->
+<div class="stage hidden" id="stage4">
+    <div class="final-line" id="l1">Every day,</div>
+    <div class="final-line" id="l2">every hour, every minute, every second,</div>
+    <div class="final-line" id="l3">you are in my heart, even in all my dreams.</div>
+    <div class="final-line" id="l4">I need you</div>
+    <div class="final-line" id="l5">today,</div>
+    <div class="final-line" id="l6">tomorrow,</div>
+    <div class="final-line" id="l7">forever.</div>
+    <div class="final-love" id="finalLove">I love you, Christeena</div>
+</div>
+
+<script>
+// Stage variables
+const stage1 = document.getElementById("stage1");
+const stage2 = document.getElementById("stage2");
+const stage3 = document.getElementById("stage3");
+const stage4 = document.getElementById("stage4");
+
+// Floating hearts
+function floatingHearts(){
+    setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart-float";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"%";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },350);
+}
+
+function nextStage(){
+    floatingHearts();
+    stage1.classList.add("hidden");
+    stage2.classList.remove("hidden");
+}
+
+function photoStage(){
+    stage2.classList.add("hidden");
+    stage3.classList.remove("hidden");
+}
+
+function finalStage(){
+    stage3.classList.add("hidden");
+    stage4.classList.remove("hidden");
+
+    const ids=["l1","l2","l3","l4","l5","l6","l7"];
+    ids.forEach((id,i)=>{
+        setTimeout(()=>document.getElementById(id).classList.add("show"), i*650);
+    });
+
+    setTimeout(()=>{
+        document.getElementById("finalLove").classList.add("show");
+    }, ids.length*650 + 1200);
+}
+</script>
+
+</body>
+</html>
