@@ -19,6 +19,8 @@ body{
     color:#4a0033;
     font-family:'Poppins', sans-serif;
 }
+
+/* STAGE */
 .stage{
     position:absolute;
     width:100%;
@@ -32,9 +34,10 @@ body{
 }
 .hidden{display:none}
 
+/* HEADINGS & TEXT */
 h1{
     font-family:'Great Vibes', cursive;
-    font-size:3.2em;
+    font-size:3em;
     color:#b30059;
     margin-bottom:20px;
 }
@@ -93,10 +96,14 @@ p{
     transition:transform .25s ease, box-shadow .25s ease;
 }
 .real-button:hover{
-    box-shadow:0 14px 34px rgba(255,77,136,0.6);
+    animation: pulse 1s infinite;
 }
 .real-button:active{
     transform:scale(0.95);
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
 }
 
 /* Floating hearts */
@@ -110,24 +117,14 @@ p{
     to{transform:translateY(-10vh);opacity:0}
 }
 
-/* Photo */
-.photo{
-    width:220px;
-    height:220px;
-    border-radius:20px;
-    object-fit:cover;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
-    margin-top:20px;
-}
-
-/* Sparkle effect for Stage 2 emojis */
+/* Sparkle effect & floating emojis for Stage 2 */
 .sparkle-container{
     position:relative;
     display:inline-block;
 }
-.sparkle-container span{
+.sparkle-container span.sparkle{
     position:absolute;
-    font-size:8px;
+    font-size:10px;
     color:#fffacd;
     opacity:0;
     animation:twinkle 2s infinite;
@@ -136,15 +133,24 @@ p{
     0%,100%{opacity:0;transform:scale(0.5);}
     50%{opacity:1;transform:scale(1);}
 }
+.emoji{
+    display:inline-block;
+    animation:float-emoji 3s ease-in-out infinite alternate;
+}
+@keyframes float-emoji{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
 
 /* Final text lines */
 .final-line{
     font-family:'Great Vibes', cursive;
-    font-size:2.2em;
+    font-size:2em;
     color:#800040;
     opacity:0;
     margin:6px 0;
-    transition:opacity 1.2s ease, transform 1.2s ease;
+    transition:opacity 1s ease, transform 1s ease;
     transform:translateY(10px);
 }
 .final-line.show{
@@ -159,13 +165,66 @@ p{
     color:#b30059;
     opacity:0;
     margin-top:25px;
-    transition:opacity 4s ease, transform 4s ease;
+    transition:opacity 2s ease, transform 2s ease;
     transform:scale(0.92);
     text-shadow:0 0 20px rgba(255,77,136,0.35);
 }
 .final-love.show{
     opacity:1;
     transform:scale(1);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 20px rgba(255,77,136,0.35);}
+    to{text-shadow:0 0 35px rgba(255,77,136,0.7);}
+}
+
+/* Confetti pieces */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background-color: #ff4d88; /* pink ❤️ color only */
+    opacity:0.8;
+    top:50%;
+    left:50%;
+    border-radius:2px;
+    pointer-events:none;
+    animation:confetti-fall 3s forwards;
+}
+@keyframes confetti-fall{
+    0%{transform:translate(0,0) rotate(0deg); opacity:1;}
+    100%{transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0;}
+}
+
+/* Stage 3 Glowing Heart & Sparkle Overlay */
+.stage#stage3{
+    background: radial-gradient(circle at center, #ffe6f0, #ffb3c6);
+}
+.glow-heart{
+    font-size:100px;
+    margin:20px 0;
+    color:#ff4d88;
+    text-shadow: 0 0 15px #ff4d88, 0 0 30px #ff99bb, 0 0 45px #ff4d88;
+    animation:beat 1.2s infinite;
+}
+@keyframes beat{
+    0%, 100%{transform: scale(1);}
+    50%{transform: scale(1.2);}
+}
+/* Sparkle overlay */
+.stage#stage3::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 2px, transparent 2px);
+    background-size:20px 20px;
+    animation:twinkle-overlay 3s linear infinite;
+}
+@keyframes twinkle-overlay{
+    0%{background-position:0 0;}
+    100%{background-position:20px 20px;}
 }
 </style>
 </head>
@@ -190,32 +249,37 @@ p{
 <div class="stage hidden" id="stage2">
     <h1>Happy Valentine’s Day</h1>
     <p class="sparkle-container">
-        You are my ☀️<span style="top:-8px; left:20%; animation-delay:0s;">✨</span>
-        <span style="top:-12px; left:50%; animation-delay:0.5s;">✨</span>
-        <span style="top:4px; left:80%; animation-delay:1s;">✨</span><br>
-        my 🌙<span style="top:-10px; left:30%; animation-delay:0.2s;">✨</span>
-        <span style="top:5px; left:70%; animation-delay:0.7s;">✨</span><br>
-        and my ⭐'s<span style="top:-5px; left:40%; animation-delay:0.3s;">✨</span>
-        <span style="top:10px; left:65%; animation-delay:0.8s;">✨</span>
+        You are my <span class="emoji">☀️</span>
+        <span class="sparkle" style="top:-8px; left:20%; animation-delay:0s;">✨</span>
+        <span class="sparkle" style="top:-12px; left:50%; animation-delay:0.5s;">✨</span>
+        <span class="sparkle" style="top:4px; left:80%; animation-delay:1s;">✨</span><br>
+        my <span class="emoji">🌙</span>
+        <span class="sparkle" style="top:-10px; left:30%; animation-delay:0.2s;">✨</span>
+        <span class="sparkle" style="top:5px; left:70%; animation-delay:0.7s;">✨</span><br>
+        and my <span class="emoji">⭐</span>
+        <span class="sparkle" style="top:-5px; left:40%; animation-delay:0.3s;">✨</span>
+        <span class="sparkle" style="top:10px; left:65%; animation-delay:0.8s;">✨</span>
     </p>
     <button class="real-button" onclick="photoStage()">Tap Slowly</button>
 </div>
 
 <!-- STAGE 3 -->
 <div class="stage hidden" id="stage3">
-    <h1>Always You</h1>
-    <img src="YOUR_PHOTO_URL_HERE.jpg" class="photo">
-    <p>The most beautiful story in my life begins with you.</p>
+    <h1 style="font-size:3em; color:#b30059;">Thank You</h1>
+    <p style="font-size:1.5em; color:#800040; max-width:80%; margin-top:10px;">
+        No one lights up my world like you
+    </p>
+    <div class="glow-heart">❤️</div>
     <button class="real-button" onclick="finalStage()">One Last Thing</button>
 </div>
 
 <!-- STAGE 4 -->
 <div class="stage hidden" id="stage4">
     <div class="final-line" id="l1">Every day,</div>
-    <div class="final-line" id="l2">every hour, every minute, every second,</div>
-    <div class="final-line" id="l3">you are in my heart, even in all my dreams.</div>
-    <div class="final-line" id="l4">I need you</div>
-    <div class="final-line" id="l5">today,</div>
+    <div class="final-line" id="l2">every hour,</div>
+    <div class="final-line" id="l3">every minute,</div>
+    <div class="final-line" id="l4">you are in my heart.</div>
+    <div class="final-line" id="l5">I need you today,</div>
     <div class="final-line" id="l6">tomorrow,</div>
     <div class="final-line" id="l7">forever.</div>
     <div class="final-love" id="finalLove">I love you, Christeena</div>
@@ -262,7 +326,24 @@ function finalStage(){
 
     setTimeout(()=>{
         document.getElementById("finalLove").classList.add("show");
-    }, ids.length*650 + 1200);
+        launchConfetti(100); // Confetti burst
+    }, ids.length*650 + 800);
+}
+
+// Confetti function with ❤️ color only
+function launchConfetti(count){
+    const color = '#ff4d88'; // pink ❤️ color only
+    for(let i=0;i<count;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        const x=(Math.random()-0.5)*window.innerWidth*2 + "px";
+        const y=(-Math.random()*window.innerHeight/2) + "px";
+        c.style.setProperty('--x',x);
+        c.style.setProperty('--y',y);
+        c.style.backgroundColor=color;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
 }
 </script>
 
